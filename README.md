@@ -58,11 +58,11 @@ make collector
 
 ## Managing rules
 
-### What are rules
+### What are rules?
 
 Rules are how `gitlab-lint` knows what to look for on each processed project.
 
-Take for an example the `Empty Repository` rule: its goal is to check if the
+Take, for example, the `Empty Repository` rule: its goal is to check if the
 current project houses an empty repository.
 
 ### Creating new rules
@@ -87,12 +87,12 @@ type MyAwesomeRule struct {
 ```
 
 A good practice is to also have a `NewMyAwesomeRule()` function that returns an
-instatiaded rule's struct.
+instatiated rule's struct.
 
 Notice that `ID` and `GetSlug()` should return a unique value to identify your
 rule.
 
-Also, there's already a couple of pre-determined Levels on
+Also, there's already a couple of predetermined Levels on
 [levels][file.rules.levels]. We must use those instead of random strings.
 
 ### Registering rules
@@ -124,7 +124,7 @@ your new rule being returned by running a GET to `/api/v1/rules`:
 
 ## Contribute
 
-Fork the repository and send your pull-requests.
+Fork the repository and send your pull requests.
 
 
 [personal_access_tokens]: https://docs.gitlab.com/ce/user/profile/personal_access_tokens.html
