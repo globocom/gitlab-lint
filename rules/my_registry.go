@@ -15,3 +15,6 @@ func init() {
 	MyRegistry.AddRule(NewWithoutReadme())
 	MyRegistry.AddRule(NewWithoutMakefile())
 }
+
+		MyRegistry.AddRule(NewWithoutLicense())
+
