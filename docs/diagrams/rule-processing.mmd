@@ -1,0 +1,24 @@
+sequenceDiagram
+    participant C as Collector
+    participant R as Rules Registry
+    participant Rule as Rule (Ruler)
+    participant GL as GitLab Client
+    participant P as Project
+    participant DB as MongoDB
+
+    C->>R: GetAllRules()
+    R-->>C: []Ruler
+    loop For Each Project
+        C->>GL: GetProject(id)
+        GL-->>C: Project
+        loop For Each Rule
+            C->>Rule: Run(client, project)
+            Rule->>P: Check Condition
+            P-->>Rule: Result
+            Rule-->>C: bool (violates?)
+            alt Violation Detected
+                C->>DB: InsertViolation(rule, project)
+            end
+        end
+    end
+

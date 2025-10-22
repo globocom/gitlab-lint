@@ -1,0 +1,19 @@
+flowchart TD
+    START([Collector Started]) --> AUTH[Authenticate with GitLab API]
+    AUTH --> FETCH[Fetch Project List]
+    FETCH --> CHECK{More Projects?}
+    CHECK -->|Yes| WORKER[Create Worker Goroutine]
+    WORKER --> LOOP[For Each Project]
+    LOOP --> FORK{Is Fork?}
+    FORK -->|Yes| SKIP[Skip Project]
+    FORK -->|No| RULES[Execute All Rules]
+    RULES --> STORE[Store Violations]
+    STORE --> NEXT[Next Project]
+    NEXT --> LOOP
+    SKIP --> NEXT
+    CHECK -->|No| WAIT[Wait for Workers]
+    WAIT --> SAVE_RULES[Save Rules to DB]
+    SAVE_RULES --> SAVE_PROJECTS[Save Projects to DB]
+    SAVE_PROJECTS --> SAVE_STATS[Save Statistics]
+    SAVE_STATS --> END([Collector Finished])
+

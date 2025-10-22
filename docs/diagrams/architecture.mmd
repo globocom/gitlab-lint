@@ -1,0 +1,32 @@
+graph TB
+    subgraph GitLab
+        GL[GitLab API]
+    end
+
+    subgraph Collector
+        C[Collector Worker]
+        R[Rules Registry]
+    end
+
+    subgraph Database
+        DB[(MongoDB)]
+    end
+
+    subgraph API
+        API_SERVER[API Server<br/>Echo Framework]
+        ENDPOINTS[Endpoints<br/>/projects<br/>/rules<br/>/stats]
+    end
+
+    subgraph Clients
+        FRONTEND[Frontend React]
+        CLI[CLI/curl]
+    end
+
+    GL -->|Fetch Projects| C
+    C -->|Execute Rules| R
+    C -->|Store Results| DB
+    DB -->|Read Data| API_SERVER
+    API_SERVER --> ENDPOINTS
+    ENDPOINTS -->|JSON| FRONTEND
+    ENDPOINTS -->|JSON| CLI
+
